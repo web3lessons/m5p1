@@ -2,13 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/eth.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>dApp</title>
   </head>
 
   <body>
-    <div id="app"></div>
+    <section id="connect-page">
+      <button id="connect">Connect</button>
+    </section>
+
+    <section id="balance-page" hidden>
+      <p id="address"></p>
+
+      <div class="balance">
+        <img src="/eth.png" alt="ETH Logo">
+        <span id="amount"></span>
+      </div>
+    </section>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
