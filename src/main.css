@@ -26,6 +26,10 @@ body {
   background-color: #343434;
 }
 
+#connect[disabled] {
+  opacity: 0.6;
+}
+
 #balance-page {
   padding: 40px 32px;
 }
