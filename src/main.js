@@ -1,5 +1,3 @@
-import './main.css'
-
 import { BrowserProvider, formatEther } from 'ethers'
 
 import { connectButton, showBalancePage } from './pages'
@@ -13,18 +11,18 @@ connectButton.addEventListener('click', async () => {
   connectButton.disabled = true
 
   try {
-    if (!window.ethereum) {
+    if (!ethereum) {
       return
     }
 
-    await window.ethereum.request({ method: CONNECT_METHOD })
+    await ethereum.request({ method: CONNECT_METHOD })
 
-    await window.ethereum.request({
+    await ethereum.request({
       method: SWITCH_CHAIN_METHOD,
       params: [{ chainId: SEPOLIA_CHAIN_ID }],
     })
 
-    const provider = new BrowserProvider(window.ethereum)
+    const provider = new BrowserProvider(ethereum)
 
     const signer = await provider.getSigner()
     const address = await signer.getAddress()
