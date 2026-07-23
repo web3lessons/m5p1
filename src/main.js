@@ -1,11 +1,11 @@
 import { BrowserProvider, formatEther } from 'ethers'
 
-import { connectButton, showBalancePage } from './pages'
 import {
-  SEPOLIA_CHAIN_ID,
   CONNECT_METHOD,
   SWITCH_CHAIN_METHOD,
+  SEPOLIA_CHAIN_ID,
 } from './constants'
+import { connectButton, showBalancePage } from './pages'
 
 connectButton.addEventListener('click', async () => {
   connectButton.disabled = true
@@ -24,8 +24,7 @@ connectButton.addEventListener('click', async () => {
 
     const provider = new BrowserProvider(ethereum)
 
-    const signer = await provider.getSigner()
-    const address = await signer.getAddress()
+    const { address } = await provider.getSigner()
     const balance = await provider.getBalance(address)
 
     showBalancePage(address, formatEther(balance))

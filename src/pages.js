@@ -9,5 +9,5 @@ export const showBalancePage = (address, amount) => {
   connectPage.hidden = true
   balancePage.hidden = false
   addressContainer.innerHTML = address
-  amountContainer.innerHTML = amount.slice(0, 12)
+  amountContainer.innerHTML = amount
 }
